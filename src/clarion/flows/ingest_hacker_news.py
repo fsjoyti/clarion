@@ -6,7 +6,7 @@ from collections.abc import Callable
 
 from prefect import flow
 
-from clarion.hacker_news import collect_hn_stories
+from clarion.collectors.hacker_news import collect_hn_stories
 from clarion.models import Story
 from clarion.storage import get_connection, upsert_stories
 
@@ -29,4 +29,4 @@ def ingest_hacker_news_flow(limit: int = 50) -> dict[str, int]:
 
 
 if __name__ == "__main__":
-    ingest_hacker_news_flow()
+    print(ingest_hacker_news_flow())

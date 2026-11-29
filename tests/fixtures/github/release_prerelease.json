@@ -1,0 +1,13 @@
+{
+  "tag_name": "v3.1.0rc0",
+  "name": "pandas 3.1.0rc0",
+  "body": "We are pleased to announce a release candidate.",
+  "html_url": "https://github.com/pandas-dev/pandas/releases/tag/v3.1.0rc0",
+  "published_at": "2026-09-30T14:13:00Z",
+  "created_at": "2026-09-30T13:22:47Z",
+  "draft": false,
+  "prerelease": true,
+  "author": {
+    "login": "github-actions[bot]"
+  }
+}

@@ -11,7 +11,7 @@ from prefect import task
 from prefect.tasks import exponential_backoff
 
 from clarion.config import get_hn_base
-from clarion.models import Story
+from clarion.models import Story, now_utc
 from clarion.urls import canonicalize_url
 
 logger = logging.getLogger(__name__)
@@ -43,7 +43,7 @@ def hn_item_to_story(item: RawHNItem) -> Story | None:
     url = item.get("url") or f"https://news.ycombinator.com/item?id={item_id}"
     title = item.get("title") or "(untitled)"
     epoch = item.get("time")
-    published_at = datetime.fromtimestamp(epoch, tz=UTC) if epoch is not None else datetime.now(UTC)
+    published_at = datetime.fromtimestamp(epoch, tz=UTC) if epoch is not None else now_utc()
 
     metadata: dict[str, object] = {"hn_type": hn_type}
     if "score" in item:
