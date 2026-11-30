@@ -13,6 +13,7 @@ def _story(
     title: str = "Hello",
     url: str = "https://example.com/a",
     fetched_at: datetime | None = None,
+    summary: str | None = None,
 ) -> Story:
     return Story(
         source="hacker_news",
@@ -23,6 +24,7 @@ def _story(
         published_at=datetime(2024, 1, 1, tzinfo=UTC),
         fetched_at=fetched_at or datetime(2024, 1, 2, tzinfo=UTC),
         metadata={"hn_type": "story", "score": 1},
+        summary=summary,
     )
 
 
@@ -50,6 +52,7 @@ def test_upsert_updates_mutable_fields_only() -> None:
         title="Old",
         url="https://example.com/old",
         fetched_at=datetime(2024, 1, 2, tzinfo=UTC),
+        summary="Old summary",
     )
     updated = Story(
         source="hacker_news",
@@ -60,13 +63,14 @@ def test_upsert_updates_mutable_fields_only() -> None:
         published_at=datetime(2025, 6, 1, tzinfo=UTC),  # must not overwrite
         fetched_at=datetime(2024, 2, 1, tzinfo=UTC),
         metadata={"hn_type": "story", "score": 99},
+        summary="New summary",
     )
     with get_connection(":memory:") as conn:
         upsert_stories(conn, [original])
         upsert_stories(conn, [updated])
         row = conn.execute(
             """
-            SELECT title, url, canonical_url, published_at, fetched_at, metadata
+            SELECT title, url, canonical_url, published_at, fetched_at, summary, metadata
             FROM stories WHERE idempotency_key = ?
             """,
             [original.idempotency_key],
@@ -77,7 +81,8 @@ def test_upsert_updates_mutable_fields_only() -> None:
         assert row[2] == "https://example.com/new"
         assert row[3] == original.published_at
         assert row[4] == updated.fetched_at
-        assert "99" in str(row[5])
+        assert row[5] == "New summary"
+        assert "99" in str(row[6])
 
 
 def test_empty_upsert() -> None:

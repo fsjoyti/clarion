@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Planet Python</title>
+    <link>https://planetpython.org/</link>
+    <description>Python news from around the web</description>
+    <item>
+      <title>The Python Coding Stack: 5. How Do We Know It Really Finished the Job?</title>
+      <link>https://www.thepythoncodingstack.com/p/5-how-do-we-know-it-really-finished-the-job</link>
+      <guid isPermaLink="true">https://www.thepythoncodingstack.com/p/5-how-do-we-know-it-really-finished-the-job</guid>
+      <pubDate>Sun, 29 Nov 2026 11:49:38 +0000</pubDate>
+    </item>
+  </channel>
+</rss>

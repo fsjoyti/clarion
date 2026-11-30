@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from clarion.hacker_news import hn_item_to_story
+from clarion.collectors.hacker_news import hn_item_to_story
 
 
 def test_story_link(load_fixture: Any) -> None:

@@ -26,6 +26,7 @@ class Story(BaseModel):
     published_at: datetime
     fetched_at: datetime = Field(default_factory=now_utc)
     metadata: dict[str, Any] = Field(default_factory=dict)
+    summary: str | None = None
 
     @computed_field  # type: ignore[prop-decorator]
     @property

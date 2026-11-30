@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -61,7 +61,7 @@ def _apply_migrations(conn: duckdb.DuckDBPyConnection) -> None:
 
 
 @contextmanager
-def get_connection(db_path: str | None = None) -> Iterator[duckdb.DuckDBPyConnection]:
+def get_connection(db_path: str | None = None) -> Generator[duckdb.DuckDBPyConnection, None, None]:
     """Open DuckDB with migrations applied so callers always see the current schema."""
     path = db_path if db_path is not None else get_db_path()
     _ensure_parent(path)
@@ -91,8 +91,8 @@ def upsert_stories(conn: duckdb.DuckDBPyConnection, stories: list[Story]) -> dic
                 """
                 INSERT INTO stories (
                     idempotency_key, source, external_id, title, url, canonical_url,
-                    published_at, fetched_at, metadata, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?::JSON, now())
+                    published_at, fetched_at, summary, metadata, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?::JSON, now())
                 """,
                 [
                     story.idempotency_key,
@@ -103,6 +103,7 @@ def upsert_stories(conn: duckdb.DuckDBPyConnection, stories: list[Story]) -> dic
                     story.canonical_url,
                     story.published_at,
                     story.fetched_at,
+                    story.summary,
                     metadata_json,
                 ],
             )
@@ -114,6 +115,7 @@ def upsert_stories(conn: duckdb.DuckDBPyConnection, stories: list[Story]) -> dic
                     title = ?,
                     url = ?,
                     canonical_url = ?,
+                    summary = ?,
                     metadata = ?::JSON,
                     fetched_at = ?,
                     updated_at = now()
@@ -123,6 +125,7 @@ def upsert_stories(conn: duckdb.DuckDBPyConnection, stories: list[Story]) -> dic
                     story.title,
                     story.url,
                     story.canonical_url,
+                    story.summary,
                     metadata_json,
                     story.fetched_at,
                     story.idempotency_key,

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Simon Willison's Weblog</title>
+  <entry>
+    <id>https://simonwillison.net/2026/Nov/29/sqlite-utils/</id>
+    <title>sqlite-utils 4.2.2</title>
+    <link href="https://simonwillison.net/2026/Nov/29/sqlite-utils/" rel="alternate" type="text/html"/>
+    <published>2026-11-29T22:28:22+00:00</published>
+    <updated>2026-11-29T22:28:22+00:00</updated>
+    <author><name>Simon Willison</name></author>
+  </entry>
+  <entry>
+    <id>https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/</id>
+    <title>Code-driven AI illustrations</title>
+    <link href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/" rel="alternate" type="text/html"/>
+    <updated>2026-11-28T17:45:40+00:00</updated>
+    <author><name>Simon Willison</name></author>
+  </entry>
+</feed>
