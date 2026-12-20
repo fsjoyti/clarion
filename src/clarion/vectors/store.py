@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import lancedb
-import pyarrow as pa
+import pyarrow as pa  # type: ignore[import-untyped]
 from pydantic import BaseModel
 
 from clarion.config import get_lancedb_path
