@@ -115,7 +115,9 @@ def _run_embed(
                 ).fetchone()
                 if existing is None:
                     conn.execute(
-                        "INSERT INTO vector_keys (idempotency_key, content_hash, embedded_at) VALUES (?, ?, ?)",
+                        "INSERT INTO vector_keys "
+                        "(idempotency_key, content_hash, embedded_at) "
+                        "VALUES (?, ?, ?)",
                         [
                             record.idempotency_key,
                             content_hash,
@@ -125,7 +127,8 @@ def _run_embed(
                     inserted += 1
                 else:
                     conn.execute(
-                        "UPDATE vector_keys SET content_hash = ?, embedded_at = ? WHERE idempotency_key = ?",
+                        "UPDATE vector_keys SET content_hash = ?, embedded_at = ? "
+                        "WHERE idempotency_key = ?",
                         [
                             content_hash,
                             record.embedded_at.replace(tzinfo=None),

@@ -133,7 +133,8 @@ def test_store_deletion_surfaces_as_missing_in_store(
 
     with get_connection(db_path) as conn:
         row = conn.execute(
-            "SELECT missing_in_store, orphan_in_store, drift_detected FROM reconcile_runs ORDER BY started_at DESC LIMIT 1"
+            "SELECT missing_in_store, orphan_in_store, drift_detected "
+            "FROM reconcile_runs ORDER BY started_at DESC LIMIT 1"
         ).fetchone()
     assert row is not None
     assert json.loads(row[0]) == [lost_key]
@@ -144,7 +145,7 @@ def test_store_deletion_surfaces_as_missing_in_store(
 def test_orphan_vector_surfaces_and_is_not_repaired(
     seeded: tuple[str, str, list[dict[str, Any]]],
 ) -> None:
-    db_path, lance_path, raw = seeded
+    db_path, lance_path, _raw = seeded
     _run_embed(db_path=db_path, lancedb_path=lance_path)
 
     store = VectorStore(lance_path)

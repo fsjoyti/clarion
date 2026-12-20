@@ -68,7 +68,7 @@ def test_embed_text_returns_finite_vector_of_expected_dim() -> None:
 def test_embed_text_is_deterministic() -> None:
     first = embed_text("LanceDB on laptop")
     second = embed_text("LanceDB on laptop")
-    assert all(abs(a - b) < 1e-9 for a, b in zip(first, second))
+    assert all(abs(a - b) < 1e-9 for a, b in zip(first, second, strict=True))
 
 
 def test_embed_texts_matches_sequential_embed_text_calls() -> None:
@@ -76,8 +76,8 @@ def test_embed_texts_matches_sequential_embed_text_calls() -> None:
     batched = embed_texts(texts)
     sequential = [embed_text(text) for text in texts]
     assert len(batched) == len(sequential)
-    for batch_vec, seq_vec in zip(batched, sequential):
-        assert all(abs(a - b) < 1e-9 for a, b in zip(batch_vec, seq_vec))
+    for batch_vec, seq_vec in zip(batched, sequential, strict=True):
+        assert all(abs(a - b) < 1e-9 for a, b in zip(batch_vec, seq_vec, strict=True))
 
 
 def test_embed_texts_batches_instead_of_one_call_per_text(fake_model: Any) -> None:
