@@ -38,3 +38,13 @@ def get_rss_feeds() -> list[str]:
         "https://simonwillison.net/atom/everything/,https://blog.python.org/feeds/posts/default",
     )
     return [feed.strip() for feed in configured.split(",") if feed.strip()]
+
+
+def get_lancedb_path() -> str:
+    """Resolve the LanceDB directory so vector storage location is deploy-tunable."""
+    return os.environ.get("LANCEDB_PATH", "./data/lancedb")
+
+
+def get_embedding_model_revision() -> str:
+    """Resolve the pinned model revision so an upstream update cannot shift vectors silently."""
+    return os.environ.get("EMBEDDING_MODEL_REVISION", "main")
