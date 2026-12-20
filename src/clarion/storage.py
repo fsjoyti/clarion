@@ -34,6 +34,28 @@ _MIGRATIONS: list[tuple[str, str]] = [
         CREATE INDEX IF NOT EXISTS idx_stories_canonical_url ON stories (canonical_url);
         """,
     ),
+    (
+        # Ledger for LanceDB: DuckDB records what *should* exist so drift is detectable;
+        # additive and idempotent so init_db stays safe to re-run.
+        "v2",
+        """
+        CREATE TABLE IF NOT EXISTS vector_keys (
+            idempotency_key VARCHAR PRIMARY KEY,
+            content_hash    VARCHAR NOT NULL,
+            embedded_at     TIMESTAMP NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS reconcile_runs (
+            run_id           VARCHAR PRIMARY KEY,
+            started_at       TIMESTAMP NOT NULL,
+            finished_at      TIMESTAMP,
+            duckdb_count     INTEGER,
+            lancedb_count    INTEGER,
+            drift_detected   BOOLEAN NOT NULL,
+            missing_in_store JSON,
+            orphan_in_store  JSON
+        );
+        """,
+    ),
 ]
 
 
