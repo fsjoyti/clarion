@@ -48,3 +48,8 @@ def get_lancedb_path() -> str:
 def get_embedding_model_revision() -> str:
     """Resolve the pinned model revision so an upstream update cannot shift vectors silently."""
     return os.environ.get("EMBEDDING_MODEL_REVISION", "main")
+
+
+def get_group_sim_threshold() -> float:
+    """Resolve the grouping similarity cutoff so clustering is tunable per environment."""
+    return float(os.environ.get("GROUP_SIM_THRESHOLD", "0.82"))
