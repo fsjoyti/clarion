@@ -7,7 +7,6 @@ import logging
 from datetime import UTC, datetime
 
 import duckdb
-
 from prefect import flow
 
 from clarion.config import get_group_sim_threshold

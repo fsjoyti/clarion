@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+
 
 def cosine_similarity(a: list[float], b: list[float]) -> float:
     """Cosine similarity without numpy so the clusterer stays dependency-free."""
@@ -16,7 +18,7 @@ def cosine_similarity(a: list[float], b: list[float]) -> float:
         norm_b += y * y
     if norm_a == 0.0 or norm_b == 0.0:
         return 0.0
-    return dot / ((norm_a**0.5) * (norm_b**0.5))
+    return dot / (math.sqrt(norm_a) * math.sqrt(norm_b))
 
 
 class _UnionFind:

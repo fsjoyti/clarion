@@ -64,7 +64,7 @@ def test_threshold_boundary_includes_equal_and_excludes_below() -> None:
     items = {"a": [1.0, 0.0], "b": [math.cos(0.1), math.sin(0.1)]}
     exact = cosine_similarity(items["a"], items["b"])
     assert cluster_by_similarity(items, threshold=exact) == [["a", "b"]]
-    assert cluster_by_similarity(items, threshold=exact - EPSILON) == [["a"], ["b"]]
+    assert cluster_by_similarity(items, threshold=exact + EPSILON) == [["a"], ["b"]]
 
 
 def test_zero_norm_vector_has_zero_similarity_and_stays_alone() -> None:

@@ -1,6 +1,6 @@
 # Clarion
 
-Clarion collects developer news from Hacker News, GitHub Releases, and RSS/Atom feeds into DuckDB. It can also create local text embeddings in LanceDB and report drift between the vector store and its DuckDB ledger. The digest, grouping, and enrichment features are not implemented yet.
+Clarion collects developer news from Hacker News, GitHub Releases, and RSS/Atom feeds into DuckDB. It can create local text embeddings in LanceDB, report drift between the vector store and its DuckDB ledger, and group semantically similar stories.
 
 ## Current status
 
@@ -11,8 +11,9 @@ Implemented flows:
 - `ingest_rss` — collect RSS and Atom entries.
 - `embed` — embed new or changed stories locally with `sentence-transformers/all-MiniLM-L6-v2` and store vectors in LanceDB.
 - `reconcile` — compare the DuckDB vector ledger with LanceDB and record drift; this flow reports drift but does not repair it.
+- `group` — cluster vector-backed stories into deterministic near-duplicate groups.
 
-Story grouping is described in [spec 004](specs/004-story-grouping.md), but is not available as a command yet. LLM enrichment, ranking, digest generation, and search are also not implemented.
+LLM enrichment, ranking, digest generation, and search are not implemented.
 
 ## Setup
 
@@ -34,6 +35,7 @@ uv run python -m clarion.flows ingest_github
 uv run python -m clarion.flows ingest_rss
 uv run python -m clarion.flows embed
 uv run python -m clarion.flows reconcile
+uv run python -m clarion.flows group
 ```
 
 ## Configuration
@@ -50,6 +52,7 @@ Environment variables are read at call time.
 | `GITHUB_TOKEN` | Unset | Optional token for GitHub API access |
 | `RSS_FEEDS` | `https://simonwillison.net/atom/everything/,https://blog.python.org/feeds/posts/default` | Comma-separated RSS or Atom feed URLs |
 | `EMBEDDING_MODEL_REVISION` | `main` | Sentence Transformers model revision |
+| `GROUP_SIM_THRESHOLD` | `0.82` | Cosine-similarity cutoff for grouping stories |
 
 ## Tests and checks
 

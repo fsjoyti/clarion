@@ -131,6 +131,7 @@ def test_added_duplicate_grows_group_and_changes_its_id(
         ]
     )
 
+    _run_group(db_path=db_path, lancedb_path=lance_path)
     after = _snapshot(db_path)
     new_group = next(gid for gid, members in after.items() if sqlite_hn in members)
     assert new_group != original_group, "membership changed, so group_id must change too"
