@@ -56,6 +56,29 @@ _MIGRATIONS: list[tuple[str, str]] = [
         );
         """,
     ),
+    (
+        # Spec 004: near-duplicate clusters. Batch recompute deletes + re-inserts,
+        # so no history columns; group_id changes when membership changes (by design).
+        "v3",
+        """
+        CREATE TABLE IF NOT EXISTS story_groups (
+            group_id          VARCHAR PRIMARY KEY,
+            headline          VARCHAR,
+            summary           VARCHAR,
+            why_it_matters    VARCHAR,
+            sources           JSON NOT NULL,
+            uncertainty_flag  BOOLEAN NOT NULL DEFAULT FALSE,
+            enrichment_status VARCHAR NOT NULL DEFAULT 'pending',
+            created_at        TIMESTAMP NOT NULL,
+            updated_at        TIMESTAMP NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS story_group_members (
+            group_id        VARCHAR NOT NULL,
+            idempotency_key VARCHAR NOT NULL,
+            PRIMARY KEY (group_id, idempotency_key)
+        );
+        """,
+    ),
 ]
 
 

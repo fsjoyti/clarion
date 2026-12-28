@@ -94,6 +94,18 @@ class VectorStore:
         ]
         return sorted(hits, key=lambda hit: hit.score, reverse=True)
 
+    def fetch_vectors(self, keys: list[str]) -> dict[str, list[float]]:
+        """Read stored vectors for the given keys; missing keys are simply absent.
+
+        Grouping (spec 004) needs the vectors themselves, not ranked hits, so it
+        reads through this adapter instead of touching LanceDB directly.
+        """
+        if not keys:
+            return {}
+        quoted = ", ".join(f"'{key.replace(chr(39), chr(39) * 2)}'" for key in keys)
+        rows = self._table.search().where(f"{_KEY_COLUMN} IN ({quoted})").limit(len(keys)).to_list()
+        return {str(row[_KEY_COLUMN]): [float(value) for value in row["vector"]] for row in rows}
+
     def delete(self, keys: list[str]) -> None:
         """Remove rows by key; used by tests to simulate direct-store drift."""
         if not keys:

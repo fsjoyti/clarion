@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 
 from clarion.flows.embed_stories import embed_stories_flow
+from clarion.flows.group_stories import group_stories_flow
 from clarion.flows.ingest_github import ingest_github_flow
 from clarion.flows.ingest_hacker_news import ingest_hacker_news_flow
 from clarion.flows.ingest_rss import ingest_rss_flow
@@ -22,6 +23,7 @@ def main() -> None:
             "ingest_rss",
             "embed",
             "reconcile",
+            "group",
         ),
     )
     selected = parser.parse_args().flow
@@ -33,6 +35,8 @@ def main() -> None:
         result = ingest_rss_flow()
     elif selected == "embed":
         result = embed_stories_flow()
+    elif selected == "group":
+        result = group_stories_flow()
     else:
         result = reconcile_vectors_flow()
     print(result)
